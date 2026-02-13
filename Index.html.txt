@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Angkita ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 34px;
+    }
+
+    p {
+      padding: 0 20px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .gallery img {
+      flex: 0 0 80%;
+      scroll-snap-align: center;
+      border-radius: 20px;
+      height: 300px;
+      object-fit: cover;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .counter {
+      margin-top: 20px;
+      font-size: 18px;
+      background: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    button {
+      margin: 25px 0;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4b7d;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .love-text {
+      font-size: 28px;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      margin-top: 20px;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0);}
+      100% {transform: translateY(-110vh);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>My Beautiful Angkita ❤️</h1>
+
+  <p>
+    Since March 31, 2023…  
+    You have been my happiness, my peace, and my favorite person in the world.  
+    Every second with you is my favorite memory. 💖
+  </p>
+
+  <div class="counter" id="loveCounter">
+    We've been together for ❤️
+  </div>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+
+  <button onclick="revealLove()">Tap Here 💌</button>
+
+  <div class="love-text" id="loveText">
+    I LOVE YOU ANGKITA 💕
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="her.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    document.body.addEventListener("click", function () {
+      music.play();
+    }, { once: true });
+
+    const startDate = new Date("2023-03-31");
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById("loveCounter").innerHTML =
+        `We've been together for ❤️ <br> ${days} Days ${hours} Hours ${minutes} Minutes`;
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    function revealLove() {
+      document.getElementById("loveText").classList.add("show");
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
